@@ -1,0 +1,27 @@
+services:
+  social_media_agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: social_media_agent
+    ports:
+      - "3773:3773"
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      
+
+    env_file:
+      - .env
+    volumes:
+      - ./social_media_agent:/app/social_media_agent
+      - ./agent_config.json:/app/agent_config.json
+    restart: unless-stopped
+    networks:
+      - social_media_agent-network
+    
+
+networks:
+  social_media_agent-network:
+    driver: bridge
+
+

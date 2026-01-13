@@ -1,0 +1,70 @@
+{
+  "author": "paras25619@gmail.com",
+  "name": "social-media-agent",
+  "description": "Social Media Agent is an AI-powered assistant designed to manage, analyze, and optimize social media presence across platforms. It helps with content ideation, post scheduling, audience sentiment analysis, trend detection, and performance insights—enabling smarter engagement, consistent branding, and data-driven social media strategies.",
+  "version": "1.0.0",
+  "recreate_keys": false,
+  "skills": [
+    "skills/social-media"
+  ],
+  "capabilities": {},
+  "agent_trust": "low",
+  "debug_mode": true,
+  "debug_level": 2,
+  "deployment": {
+    "url": "http://0.0.0.0:3775",
+    "expose": true,
+    "protocol_version": "1.0.0",
+    "proxy_urls": ["0.0.0.0"],
+    "cors_origins": ["*"]
+  },
+  "storage": {
+    "type": "memory"
+  },
+  "scheduler": {
+    "type": "memory"
+  },
+  "num_history_sessions": 5,
+  "environment_variables": [
+    {
+      "key": "OPENAI_API_KEY",
+      "description": "OpenAI API key for LLM calls",
+      "required": false
+    },
+    {
+      "key": "OPENROUTER_API_KEY",
+      "description": "OpenRouter API key for LLM calls",
+      "required": false
+    },
+    {
+      "key": "MEM0_API_KEY",
+      "description": "Mem0 API key for memory operations",
+      "required": false
+    },
+    {
+      "key": "X_CONSUMER_KEY",
+      "description": "X/Twitter API consumer key",
+      "required": true
+    },
+    {
+      "key": "X_CONSUMER_SECRET",
+      "description": "X/Twitter API consumer secret",
+      "required": true
+    },
+    {
+      "key": "X_ACCESS_TOKEN",
+      "description": "X/Twitter API access token",
+      "required": true
+    },
+    {
+      "key": "X_ACCESS_TOKEN_SECRET",
+      "description": "X/Twitter API access token secret",
+      "required": true
+    },
+    {
+      "key": "X_BEARER_TOKEN",
+      "description": "X/Twitter API bearer token",
+      "required": true
+    }
+  ]
+}

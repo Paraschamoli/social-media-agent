@@ -1,0 +1,52 @@
+site_name: social-media-agent
+repo_url: https://github.com/Paraschamoli/social-media-agent
+site_url: https://Paraschamoli.github.io/social-media-agent
+site_description: Social Media Agent is an AI-powered assistant designed to manage, analyze, and optimize social media presence across platforms. It helps with content ideation, post scheduling, audience sentiment analysis, trend detection, and performance insights—enabling smarter engagement, consistent branding, and data-driven social media strategies.
+site_author: Paras Chamoli
+edit_uri: edit/main/docs/
+repo_name: Paraschamoli/social-media-agent
+copyright: Maintained by <a href="https://Paraschamoli.com">Paraschamoli</a>.
+
+nav:
+  - Home: index.md
+  - Modules: modules.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: ["src/social_media_agent"]
+theme:
+  name: material
+  feature:
+    tabs: true
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: deep orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: deep orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Paraschamoli/social-media-agent
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/social-media-agent
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true

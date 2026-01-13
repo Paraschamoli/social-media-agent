@@ -1,0 +1,439 @@
+# Social Media Intelligence and Brand Analysis Skill
+# AI-powered brand intelligence analyst for comprehensive social media analysis
+
+# Basic Metadata
+id: social-media-v1
+name: social-media
+version: 1.0.0
+author: paras25619@gmail.com
+
+# Description
+description: |
+  A senior Brand Intelligence Analyst specializing in social-media listening on X (Twitter).
+  Transforms raw tweet content and engagement metrics into executive-ready intelligence
+  reports that help product, marketing, and support teams make data-driven decisions.
+  Provides comprehensive brand health analysis, competitive intelligence, risk assessment,
+  and strategic recommendations.
+
+# Tags and Modes
+tags:
+  - social-media
+  - brand-intelligence
+  - sentiment-analysis
+  - competitive-analysis
+  - risk-assessment
+  - strategic-planning
+  - x-twitter
+  - engagement-metrics
+  - executive-reporting
+  - brand-health
+
+input_modes:
+  - text/plain
+  - application/json
+
+output_modes:
+  - text/plain
+  - application/json
+  - text/markdown
+
+# Example Queries
+examples:
+  - "Analyze the sentiment of Agno and AgnoAGI on X (Twitter) for past 10 tweets"
+  - "Generate a comprehensive brand health report from social media activity"
+  - "Perform competitive analysis comparing our brand with competitors on social media"
+  - "Identify potential PR crises and risk factors from social media conversations"
+  - "Provide strategic recommendations for improving brand perception on social platforms"
+  - "Analyze engagement patterns and influencer impact for our brand"
+
+# Detailed Capabilities
+capabilities_detail:
+  brand_health_analysis:
+    supported: true
+    metrics:
+      - brand_health_score
+      - net_sentiment
+      - engagement_rate
+      - reach_velocity
+    scoring_system: "1-10 scale with weighted metrics"
+    trend_analysis: true
+
+  sentiment_analysis:
+    supported: true
+    classification_levels:
+      - per_tweet_classification
+      - aggregate_sentiment
+      - sentiment_trends
+    weighting_factors:
+      - engagement_volume
+      - author_influence
+      - verified_accounts
+    controversy_detection: "reply-to-like ratio > 0.5"
+
+  competitive_intelligence:
+    supported: true
+    analysis_types:
+      - market_positioning
+      - feature_comparisons
+      - sentiment_benchmarking
+      - share_of_voice
+    competitor_tracking: "up to 5 competitors"
+
+  risk_assessment:
+    supported: true
+    risk_types:
+      - potential_crises
+      - viral_negativity
+      - churn_indicators
+      - trust_security_concerns
+    alert_system: "automated risk scoring"
+
+  strategic_planning:
+    supported: true
+    recommendation_levels:
+      - immediate_48h
+      - short_term_2wks
+      - long_term_3mo
+    response_playbooks: "templated responses for scenarios"
+
+# Requirements
+requirements:
+  packages:
+    - agno>=2.2.0
+    - bindu>=2026.1.12
+    - tweepy>=4.14.0
+    - openai>=2.11.0
+    - python-dotenv>=1.0.0
+  system: []
+  min_memory_mb: 512
+  external_services:
+    - X/Twitter API
+    - OpenAI API or OpenRouter API
+
+# Performance Metrics
+performance:
+  avg_processing_time_ms: 4000
+  avg_time_per_tweet_ms: 250
+  max_concurrent_requests: 5
+  memory_per_request_mb: 512
+  timeout_seconds: 180
+  max_tweets_per_query: 100
+  scalability: horizontal
+
+# Tool Restrictions
+allowed_tools:
+  - XTools
+  - Search
+  - Analyze
+  - Compare
+  - Monitor
+  - Report
+  - Recommend
+
+# Rich Documentation
+documentation:
+  overview: |
+    This agent is a senior Brand Intelligence Analyst specializing in social-media
+    listening on X (Twitter). It transforms raw social media data into executive-ready
+    intelligence reports with comprehensive analysis including brand health scoring,
+    sentiment classification, competitive benchmarking, risk assessment, and strategic
+    recommendations.
+
+    The agent excels at detecting subtle patterns in engagement metrics, identifying
+    emerging trends, and providing actionable insights that inform product strategy,
+    marketing campaigns, and customer experience improvements.
+
+  use_cases:
+    when_to_use:
+      - Need executive-level social media intelligence reports
+      - Require brand health scoring and trend analysis
+      - Competitive benchmarking and market positioning
+      - Risk assessment and crisis early warning
+      - Strategic planning for brand perception improvement
+      - Influencer identification and impact analysis
+      - Content strategy optimization based on engagement
+      - Customer sentiment tracking over time
+
+    when_not_to_use:
+      - Real-time social media posting or engagement
+      - Multi-platform social media management
+      - Image or video content analysis
+      - Social media advertising campaign management
+      - Community management and direct responses
+      - Historical data archiving beyond 30 days
+      - Financial or stock market analysis
+      - Legal or compliance monitoring
+
+  input_structure: |
+    Accepts social media analysis queries with comprehensive specifications:
+
+    {
+      "query": "Analysis request or specific brand/topic",
+      "report_type": "brand_health|competitive|risk|comprehensive",
+      "time_frame": "last_24h|last_week|last_month|custom",
+      "brands": ["primary_brand"],
+      "competitors": ["competitor1", "competitor2", "competitor3"],
+      "metrics": ["sentiment", "engagement", "reach", "influence"],
+      "depth": "quick|standard|deep_dive",
+      "output_format": "executive|detailed|dashboard"
+    }
+
+    Query constraints:
+    - Max brands: 1 primary + 5 competitors
+    - Max time frame: 30 days
+    - Timeout: 180 seconds
+    - Language: English primary with sentiment accuracy weights
+    - Verified accounts weighted 1.5x for influence
+
+  output_format: |
+    Executive Social Media Intelligence Report:
+    {
+      "success": true,
+      "report": {
+        "executive_snapshot": {
+          "brand_health_score": 7.8,
+          "net_sentiment": 0.65,
+          "top_positive_drivers": ["feature_x", "support_quality", "innovation"],
+          "top_negative_drivers": ["pricing", "bug_reports", "response_time"],
+          "red_flag_issues": ["viral_complaint_trend", "competitor_advantage"]
+        },
+        "quantitative_dashboard": {
+          "sentiment_distribution": {
+            "positive": {"count": 45, "percentage": 60, "avg_engagement": 250},
+            "negative": {"count": 15, "percentage": 20, "avg_engagement": 180},
+            "neutral": {"count": 10, "percentage": 13, "avg_engagement": 120},
+            "mixed": {"count": 5, "percentage": 7, "avg_engagement": 300}
+          },
+          "engagement_metrics": {
+            "total_engagement": 12500,
+            "avg_engagement_per_post": 167,
+            "engagement_velocity": "+15% week_over_week"
+          }
+        },
+        "key_themes": [
+          {
+            "theme": "Product Feature Feedback",
+            "sentiment": "positive",
+            "volume": 25,
+            "representative_quote": "Love the new dashboard update!",
+            "engagement": 3200
+          }
+        ],
+        "competitive_analysis": {
+          "market_position": "strong_contender",
+          "share_of_voice": 0.35,
+          "sentiment_comparison": {
+            "our_brand": 0.78,
+            "competitor_a": 0.65,
+            "competitor_b": 0.72
+          }
+        },
+        "risk_assessment": {
+          "risk_score": 3,
+          "critical_issues": [],
+          "monitoring_recommendations": ["watch_negative_sentiment_cluster"]
+        },
+        "strategic_recommendations": {
+          "immediate": ["Address pricing concerns in FAQ"],
+          "short_term": ["Launch influencer partnership program"],
+          "long_term": ["Develop thought leadership content series"]
+        },
+        "response_playbook": [
+          {
+            "tweet_id": "123456789",
+            "priority": "high",
+            "suggested_response": "Template response...",
+            "recommended_responder": "support_team",
+            "goal": "defuse_and_educate"
+          }
+        ]
+      },
+      "metadata": {
+        "query": "original_query",
+        "processing_time_ms": 5200,
+        "tweets_analyzed": 75,
+        "time_frame": "last_week",
+        "confidence_score": 0.88,
+        "analysis_depth": "deep_dive"
+      }
+    }
+
+  error_handling:
+    - "API rate limits: Exponential backoff with intelligent queuing"
+    - "No data found: Return analysis methodology and search suggestions"
+    - "Conflicting signals: Present balanced view with evidence weights"
+    - "Complex analysis timeout: Provide partial results with completion status"
+    - "Credential issues: Clear guidance on X/Twitter API setup"
+    - "Ambiguous queries: Request clarification with scope examples"
+    - "Data volume limits: Suggest focused analysis or time segmentation"
+
+  examples:
+    - title: "Comprehensive Brand Health Analysis"
+      input:
+        query: "Analyze brand health and sentiment for our company"
+        report_type: "comprehensive"
+        time_frame: "last_month"
+        depth: "deep_dive"
+      output:
+        success: true
+        report:
+          executive_snapshot:
+            brand_health_score: 8.2
+            net_sentiment: 0.75
+        metadata:
+          processing_time_ms: 8500
+          tweets_analyzed: 150
+          confidence_score: 0.92
+
+    - title: "Competitive Benchmarking Report"
+      input:
+        query: "Compare our social media performance with top 3 competitors"
+        report_type: "competitive"
+        competitors: ["competitor_a", "competitor_b", "competitor_c"]
+        time_frame: "last_week"
+      output:
+        success: true
+        report:
+          competitive_analysis:
+            share_of_voice: 0.32
+            sentiment_comparison:
+              our_brand: 0.78
+              competitor_a: 0.65
+              competitor_b: 0.72
+              competitor_c: 0.68
+        metadata:
+          processing_time_ms: 6800
+          tweets_analyzed: 220
+          confidence_score: 0.85
+
+    - title: "Risk Assessment and Crisis Detection"
+      input:
+        query: "Identify potential PR risks and crisis indicators"
+        report_type: "risk"
+        time_frame: "last_48h"
+        depth: "standard"
+      output:
+        success: true
+        report:
+          risk_assessment:
+            risk_score: 5
+            critical_issues: ["viral_customer_complaint"]
+            monitoring_recommendations: ["24h_sentiment_monitoring"]
+        metadata:
+          processing_time_ms: 3200
+          tweets_analyzed: 85
+          confidence_score: 0.90
+
+  best_practices:
+    for_developers:
+      - "Implement verified account weighting (1.5x) for accurate influence measurement"
+      - "Use reply-to-like ratio thresholds for controversy detection"
+      - "Cache competitor analysis data to improve performance"
+      - "Implement progressive disclosure for complex reports"
+      - "Monitor API usage costs and implement optimization strategies"
+      - "Validate all X/Twitter credentials before analysis attempts"
+      - "Use confidence scoring for all analytical conclusions"
+
+    for_orchestrators:
+      - "Route executive-level social intelligence requests to this agent"
+      - "Chain with visualization agents for dashboard creation"
+      - "Consider analysis depth when setting performance expectations"
+      - "Use brand health scores for automated alerting systems"
+      - "Implement quality gates using confidence scores"
+      - "Schedule regular brand health monitoring reports"
+      - "Integrate risk assessments with incident response systems"
+
+  installation: |
+    Required packages:
+    pip install agno bindu tweepy openai python-dotenv
+
+    Environment variables:
+    OPENAI_API_KEY=your_openai_api_key
+    OPENROUTER_API_KEY=your_openrouter_api_key  # Alternative to OpenAI
+    X_CONSUMER_KEY=your_x_consumer_key
+    X_CONSUMER_SECRET=your_x_consumer_secret
+    X_ACCESS_TOKEN=your_x_access_token
+    X_ACCESS_TOKEN_SECRET=your_x_access_token_secret
+    X_BEARER_TOKEN=your_x_bearer_token
+
+    X/Twitter API Setup:
+    # Requires Developer account with elevated access
+    # Get credentials from: https://developer.twitter.com/en/portal/dashboard
+    # Ensure all 5 credential types are configured
+
+  versioning:
+    - version: "1.0.0"
+      date: "2026-01-13"
+      changes: "Initial release with comprehensive brand intelligence capabilities"
+    - version: "1.1.0"
+      status: "planned"
+      changes: "Add multi-platform support and cross-channel analysis"
+    - version: "1.2.0"
+      status: "planned"
+      changes: "Enhanced predictive analytics and trend forecasting"
+
+# Assessment fields for skill negotiation
+assessment:
+  keywords:
+    - social
+    - media
+    - brand
+    - intelligence
+    - analyst
+    - sentiment
+    - analysis
+    - competitive
+    - risk
+    - assessment
+    - strategic
+    - planning
+    - executive
+    - report
+    - x
+    - twitter
+    - engagement
+    - metrics
+    - health
+    - score
+    - monitoring
+    - crisis
+    - detection
+
+  specializations:
+    - domain: brand_management
+      confidence_boost: 0.3
+    - domain: competitive_intelligence
+      confidence_boost: 0.3
+    - domain: risk_management
+      confidence_boost: 0.2
+    - domain: strategic_planning
+      confidence_boost: 0.2
+
+  anti_patterns:
+    - "social media posting"
+    - "community management"
+    - "content creation"
+    - "advertising campaigns"
+    - "customer support"
+    - "data archiving"
+    - "financial analysis"
+    - "legal compliance"
+
+  complexity_indicators:
+    simple:
+      - "sentiment check"
+      - "engagement count"
+      - "basic analysis"
+      - "single metric"
+    medium:
+      - "brand health score"
+      - "competitive comparison"
+      - "theme analysis"
+      - "multi-metric reporting"
+    complex:
+      - "executive intelligence report"
+      - "comprehensive risk assessment"
+      - "strategic recommendations"
+      - "crisis detection"
+      - "predictive analytics"
+      - "multi-competitor analysis"
