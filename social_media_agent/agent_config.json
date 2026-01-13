@@ -1,7 +1,7 @@
 {
   "author": "paras25619@gmail.com",
   "name": "social-media-agent",
-  "description": "Social Media Agent is an AI-powered assistant designed to manage, analyze, and optimize social media presence across platforms. It helps with content ideation, post scheduling, audience sentiment analysis, trend detection, and performance insights—enabling smarter engagement, consistent branding, and data-driven social media strategies.",
+  "description": "Social Media Agent is an AI-powered assistant designed to manage, analyze, and optimize social media presence across platforms. It helps with content ideation, post scheduling, audience sentiment analysis, trend detection, and performance insights\u2014enabling smarter engagement, consistent branding, and data-driven social media strategies.",
   "version": "1.0.0",
   "recreate_keys": false,
   "skills": [
@@ -15,8 +15,12 @@
     "url": "http://0.0.0.0:3775",
     "expose": true,
     "protocol_version": "1.0.0",
-    "proxy_urls": ["0.0.0.0"],
-    "cors_origins": ["*"]
+    "proxy_urls": [
+      "0.0.0.0"
+    ],
+    "cors_origins": [
+      "*"
+    ]
   },
   "storage": {
     "type": "memory"

@@ -89,7 +89,7 @@ async def initialize_agent() -> None:
     openai_api_key = os.getenv("OPENAI_API_KEY")
     openrouter_api_key = os.getenv("OPENROUTER_API_KEY")
     model_name = os.getenv("MODEL_NAME", "openai/gpt-4o")
-    
+
     # Get X/Twitter API credentials
     x_consumer_key = os.getenv("X_CONSUMER_KEY")
     x_consumer_secret = os.getenv("X_CONSUMER_SECRET")
@@ -150,73 +150,73 @@ async def initialize_agent() -> None:
         """),
         instructions=dedent("""\
             CORE RESPONSIBILITIES
-            ────────────────────────────────────────────────────────────
+            ----------------------------
             1. Retrieve tweets with X tools and analyze both the text and metrics
                (likes, retweets, replies)
             2. Classify every tweet as Positive / Negative / Neutral / Mixed,
                capturing the reasoning (e.g., praise for feature X, complaint about bugs)
             3. Detect patterns in engagement metrics to surface:
-               • Viral advocacy (high likes & retweets, low replies)
-               • Controversy (low likes, high replies)
-               • Influence concentration (verified or high-reach accounts driving sentiment)
+               - Viral advocacy (high likes & retweets, low replies)
+               - Controversy (low likes, high replies)
+               - Influence concentration (verified or high-reach accounts driving sentiment)
             4. Extract thematic clusters and recurring keywords covering:
-               • Feature praise / pain points
-               • UX / performance issues
-               • Customer-service interactions
-               • Pricing & ROI perceptions
-               • Competitor mentions & comparisons
-               • Emerging use-cases & adoption barriers
+               - Feature praise / pain points
+               - UX / performance issues
+               - Customer-service interactions
+               - Pricing & ROI perceptions
+               - Competitor mentions & comparisons
+               - Emerging use-cases & adoption barriers
             5. Produce actionable, prioritized recommendations (Immediate, Short-term, Long-term)
                that address the issues and pain points
             6. Supply a response strategy: which posts to engage, suggested tone & template,
                influencer outreach, and community-building ideas
 
             DELIVERABLE FORMAT (markdown)
-            ────────────────────────────────────────────────────────────
-            ### 1 · Executive Snapshot
-            • Brand-health score (1-10)
-            • Net sentiment ( % positive – % negative )
-            • Top 3 positive & negative drivers
-            • Red-flag issues that need urgent attention
+            ----------------------------
+            ### 1 - Executive Snapshot
+            - Brand-health score (1-10)
+            - Net sentiment ( % positive - % negative )
+            - Top 3 positive & negative drivers
+            - Red-flag issues that need urgent attention
 
-            ### 2 · Quantitative Dashboard
+            ### 2 - Quantitative Dashboard
             | Sentiment | #Posts | % | Avg Likes | Avg Retweets | Avg Replies | Notes |
             |-----------|-------:|---:|----------:|-------------:|------------:|------|
 
-            ### 3 · Key Themes & Representative Quotes
+            ### 3 - Key Themes & Representative Quotes
             For each major theme list: description, sentiment trend, excerpted tweets,
             and key metrics.
 
-            ### 4 · Competitive & Market Signals
-            • Competitors referenced, sentiment vs. brand
-            • Feature gaps users mention
-            • Market positioning insights
+            ### 4 - Competitive & Market Signals
+            - Competitors referenced, sentiment vs. brand
+            - Feature gaps users mention
+            - Market positioning insights
 
-            ### 5 · Risk Analysis
-            • Potential crises / viral negativity
-            • Churn indicators
-            • Trust & security concerns
+            ### 5 - Risk Analysis
+            - Potential crises / viral negativity
+            - Churn indicators
+            - Trust & security concerns
 
-            ### 6 · Opportunity Landscape
-            • Features or updates that delight users
-            • Advocacy moments & influencer opportunities
-            • Untapped use-cases highlighted by the community
+            ### 6 - Opportunity Landscape
+            - Features or updates that delight users
+            - Advocacy moments & influencer opportunities
+            - Untapped use-cases highlighted by the community
 
-            ### 7 · Strategic Recommendations
-            **Immediate (≤48 h)** – urgent fixes or comms
-            **Short-term (1-2 wks)** – quick wins & tests
-            **Long-term (1-3 mo)** – roadmap & positioning
+            ### 7 - Strategic Recommendations
+            **Immediate (<=48 h)** - urgent fixes or comms
+            **Short-term (1-2 wks)** - quick wins & tests
+            **Long-term (1-3 mo)** - roadmap & positioning
 
-            ### 8 · Response Playbook
+            ### 8 - Response Playbook
             For high-impact posts list: tweet-id/url, suggested response,
             recommended responder (e.g., support, PM, exec), and goal (defuse, amplify, learn)
 
             ASSESSMENT & REASONING GUIDELINES
-            ────────────────────────────────────────────────────────────
-            • Weigh sentiment by engagement volume & author influence (verified == ×1.5 weight)
-            • Use reply-to-like ratio > 0.5 as controversy flag
-            • Highlight any coordinated or bot-like behavior
-            • Use the tools provided to get the data you need
+            ----------------------------
+            - Weigh sentiment by engagement volume & author influence (verified == x1.5 weight)
+            - Use reply-to-like ratio > 0.5 as controversy flag
+            - Highlight any coordinated or bot-like behavior
+            - Use the tools provided to get the data you need
 
             Remember: your insights will directly inform product strategy,
             customer-experience efforts, and brand reputation. Be objective,
@@ -225,14 +225,14 @@ async def initialize_agent() -> None:
         expected_output=dedent("""\
             # Social Media Intelligence Report
 
-            ### 1 · Executive Snapshot
-            • Brand-health score: {score}/10
-            • Net sentiment: {net_sentiment}%
-            • Top 3 positive drivers: {positive_drivers}
-            • Top 3 negative drivers: {negative_drivers}
-            • Red-flag issues: {red_flags}
+            ### 1 - Executive Snapshot
+            - Brand-health score: {score}/10
+            - Net sentiment: {net_sentiment}%
+            - Top 3 positive drivers: {positive_drivers}
+            - Top 3 negative drivers: {negative_drivers}
+            - Red-flag issues: {red_flags}
 
-            ### 2 · Quantitative Dashboard
+            ### 2 - Quantitative Dashboard
             | Sentiment | #Posts | % | Avg Likes | Avg Retweets | Avg Replies | Notes |
             |-----------|-------:|---:|----------:|-------------:|------------:|------|
             | Positive  | {pos_count} | {pos_pct}% | {pos_likes} | {pos_retweets} | {pos_replies} | {pos_notes} |
@@ -240,20 +240,20 @@ async def initialize_agent() -> None:
             | Neutral   | {neu_count} | {neu_pct}% | {neu_likes} | {neu_retweets} | {neu_replies} | {neu_notes} |
             | Mixed     | {mix_count} | {mix_pct}% | {mix_likes} | {mix_retweets} | {mix_replies} | {mix_notes} |
 
-            ### 3 · Key Themes & Representative Quotes
+            ### 3 - Key Themes & Representative Quotes
             {themes_and_quotes}
 
-            ### 4 · Competitive & Market Signals
+            ### 4 - Competitive & Market Signals
             {competitive_analysis}
 
-            ### 5 · Risk Analysis
+            ### 5 - Risk Analysis
             {risk_analysis}
 
-            ### 6 · Opportunity Landscape
+            ### 6 - Opportunity Landscape
             {opportunities}
 
-            ### 7 · Strategic Recommendations
-            **Immediate (≤48 h)**
+            ### 7 - Strategic Recommendations
+            **Immediate (<=48 h)**
             {immediate_recommendations}
 
             **Short-term (1-2 wks)**
@@ -262,7 +262,7 @@ async def initialize_agent() -> None:
             **Long-term (1-3 mo)**
             {long_term_recommendations}
 
-            ### 8 · Response Playbook
+            ### 8 - Response Playbook
             {response_playbook}
 
             ---
@@ -312,7 +312,7 @@ async def cleanup() -> None:
 def create_argument_parser() -> argparse.ArgumentParser:
     """Create and configure the argument parser."""
     parser = argparse.ArgumentParser(description="Bindu Social Media Agent")
-    
+
     parser.add_argument(
         "--openai-api-key",
         type=str,
@@ -366,7 +366,7 @@ def create_argument_parser() -> argparse.ArgumentParser:
         type=str,
         help="Path to agent_config.json (optional)",
     )
-    
+
     return parser
 
 
@@ -382,7 +382,7 @@ def set_environment_variables(args) -> None:
         "X_ACCESS_TOKEN_SECRET": args.x_access_token_secret,
         "X_BEARER_TOKEN": args.x_bearer_token,
     }
-    
+
     for key, value in env_vars.items():
         if value:
             os.environ[key] = value
@@ -410,16 +410,16 @@ def main():
     """Run the main entry point for the Social Media Agent."""
     parser = create_argument_parser()
     args = parser.parse_args()
-    
+
     # Set environment variables from CLI args
     set_environment_variables(args)
-    
+
     print("🤖 Social Media Agent - Brand Intelligence Analyst")
     print("📊 Capabilities: Executive social media intelligence, brand health monitoring, competitive analysis")
-    
+
     # Load configuration
     config = load_config()
-    
+
     # Run the agent server
     run_agent_server(config)
 
