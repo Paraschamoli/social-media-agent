@@ -284,8 +284,7 @@ async def run_agent(messages: list[dict[str, str]]) -> Any:
         raise RuntimeError(error_msg)
 
     # Run the agent and get response
-    response = await agent.arun(messages)
-    return response
+    return await agent.arun(messages)  # type: ignore[invalid-await]
 
 
 async def handler(messages: list[dict[str, str]]) -> Any:
@@ -393,7 +392,7 @@ def run_agent_server(config: dict) -> None:
     try:
         # Bindufy and start the agent server
         print("🚀 Starting Bindu Social Media Agent server...")
-        print(f"🌐 Server will run on: {config.get('deployment', {}).get('url', 'http://127.0.0.1:3775')}")
+        print(f"🌐 Server will run on: {config.get('deployment', {}).get('url', 'http://127.0.0.1:3773')}")
         bindufy(config, handler)
     except KeyboardInterrupt:
         print("\n🛑 Social Media Agent stopped")

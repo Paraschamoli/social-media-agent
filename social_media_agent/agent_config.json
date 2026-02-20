@@ -12,7 +12,7 @@
   "debug_mode": true,
   "debug_level": 2,
   "deployment": {
-    "url": "http://0.0.0.0:3775",
+    "url": "http://0.0.0.0:3773",
     "expose": true,
     "protocol_version": "1.0.0",
     "proxy_urls": [
