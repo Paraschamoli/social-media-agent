@@ -31,7 +31,7 @@ FROM raahulrahl/bindu-runtime-base:latest
 # OCI labels
 LABEL org.opencontainers.image.title="social-media-agent"
 LABEL org.opencontainers.image.description="Social Media Agent is an AI-powered assistant designed to manage, analyze, and optimize social media presence across platforms. It helps with content ideation, post scheduling, audience sentiment analysis, trend detection, and performance insights—enabling smarter engagement, consistent branding, and data-driven social media strategies."
-LABEL org.opencontainers.image.authors="Paras Chamoli <paras25619@gmail.com>"
+LABEL org.opencontainers.image.authors="Paras Chamoli <paras@getbindu.com>"
 LABEL org.opencontainers.image.version="1.0.0"
 LABEL org.opencontainers.image.source="https://github.com/Paraschamoli/social-media-agent"
 LABEL org.opencontainers.image.licenses="MIT"
